@@ -1,5 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
+import SubdomainLinks from './SubdomainLinks';
 import { siteConfig } from '../config/siteConfig';
 
 export default function Footer() {
@@ -17,6 +18,7 @@ export default function Footer() {
           <NavLink to="/resume">Resume</NavLink>
           <NavLink to="/contact">Contact</NavLink>
         </nav>
+        <SubdomainLinks />
         <div className="site-closing-meta">
           <div className="site-closing-socials">
             <a href={siteConfig.socials.github} target="_blank" rel="noopener noreferrer">
