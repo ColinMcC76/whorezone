@@ -1,6 +1,7 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { siteConfig } from '../config/siteConfig';
+import { isAiHostname } from '../lib/aiHost';
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -10,9 +11,14 @@ export default function Footer() {
       <div className="site-closing-inner">
         <p className="site-closing-label">Continue</p>
         <nav className="site-closing-routes" aria-label="Footer">
-          <NavLink to="/">Home</NavLink>
+          {isAiHostname(window.location.hostname) ? (
+            <a href="https://mcwhorezone.com/">Home</a>
+          ) : (
+            <NavLink to="/">Home</NavLink>
+          )}
           <NavLink to="/blog">Blog</NavLink>
           <NavLink to="/projects">Projects</NavLink>
+          <NavLink to="/ai">AI</NavLink>
           <NavLink to="/services">Services</NavLink>
           <NavLink to="/resume">Resume</NavLink>
           <NavLink to="/contact">Contact</NavLink>

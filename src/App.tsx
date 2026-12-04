@@ -12,10 +12,12 @@ import BlogDetail from './pages/BlogDetail';
 import BlogList from './pages/BlogList';
 import Contact from './pages/Contact';
 import Home from './pages/Home';
+import AiServices from './pages/AiServices';
 import Login from './pages/Login';
 import Projects from './pages/Projects';
 import Resume from './pages/Resume';
 import Services from './pages/Services';
+import { isAiHostname } from './lib/aiHost';
 import { authApi } from './lib/api';
 import type { User } from './lib/types';
 import { useTheme } from './theme/ThemeProvider';
@@ -59,7 +61,8 @@ function readStoredUser(): User | null {
 function AppRoutes() {
   const navigate = useNavigate();
   const location = useLocation();
-  const isLanding = location.pathname === '/';
+  const onAiHost = isAiHostname(window.location.hostname);
+  const isLanding = location.pathname === '/' && !onAiHost;
   const { theme } = useTheme();
   const reduceMotion = useReducedMotion();
 
@@ -136,7 +139,8 @@ function AppRoutes() {
         {isLanding ? null : <NavBar user={user} onLogout={authHandlers.logout} />}
         <main>
           <Routes>
-            <Route path="/" element={<Home />} />
+            <Route path="/" element={onAiHost ? <AiServices /> : <Home />} />
+            <Route path="/ai" element={<AiServices />} />
             <Route path="/blog" element={<BlogList />} />
             <Route path="/blog/:slug" element={<BlogDetail />} />
             <Route path="/projects" element={<Projects />} />

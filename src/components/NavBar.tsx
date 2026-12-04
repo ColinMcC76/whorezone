@@ -1,6 +1,7 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { siteConfig } from '../config/siteConfig';
+import { isAiHostname } from '../lib/aiHost';
 import type { User } from '../lib/types';
 import ThemeSwitch from './ThemeSwitch';
 
@@ -10,6 +11,10 @@ interface NavBarProps {
 }
 
 export default function NavBar({ user, onLogout }: NavBarProps) {
+  const location = useLocation();
+  const onAiHost = isAiHostname(window.location.hostname);
+  const aiActive = location.pathname === '/ai' || (onAiHost && location.pathname === '/');
+
   return (
     <nav className="navbar">
       <div className="navbar-inner">
@@ -28,6 +33,11 @@ export default function NavBar({ user, onLogout }: NavBarProps) {
           <li>
             <NavLink to="/projects" className={({ isActive }) => (isActive ? 'active' : '')}>
               Projects
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/ai" className={() => (aiActive ? 'active' : '')}>
+              AI
             </NavLink>
           </li>
           <li>
