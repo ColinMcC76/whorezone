@@ -86,12 +86,7 @@ a {
 .nav-links {
   list-style: none;
   display: flex;
-  flex: 1 1 16rem;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.45rem 1.25rem;
-  min-width: 0;
-  max-width: 100%;
+  gap: 1.25rem;
 }
 
 .nav-links a {
@@ -285,18 +280,6 @@ button {
   flex-wrap: wrap;
   gap: 0.55rem;
   margin-top: 0.25rem;
-}
-
-.ai-service-list {
-  display: grid;
-  gap: 1rem;
-  margin-top: 1.4rem;
-}
-
-.ai-service-card {
-  width: min(100%, 28rem);
-  margin-inline: auto;
-  text-align: left;
 }
 
 .stack {

@@ -7,7 +7,6 @@ import '../home/landing.css';
 const landingLinks = [
   { label: 'Blog', to: '/blog' },
   { label: 'Projects', to: '/projects' },
-  { label: 'AI', to: '/ai' },
   { label: 'Services', to: '/services' },
   { label: 'Resume', to: '/resume' },
   { label: 'Contact', to: '/contact' },

@@ -14,18 +14,6 @@ export const siteConfig = {
     venmo: 'https://www.venmo.com/Colin-McCulloch-1',
   },
   githubUsername: 'ColinMcC76',
-  ai: {
-    hosts: ['ai.mcwhorezone.com'],
-    services: [
-      {
-        id: 'qwen',
-        name: 'Qwen',
-        description: 'Local Qwen chat. The web UI is on the home network, so it opens from there.',
-        url: 'http://192.168.1.48:8080/',
-        address: '192.168.1.48:8080',
-      },
-    ],
-  },
   resumePdfUrl: '/resume.pdf',
   minecraftArchiveUrl: 'https://minecraft.example.com',
   services: {
