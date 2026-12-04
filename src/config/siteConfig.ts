@@ -13,6 +13,18 @@ export const siteConfig = {
     paypal: 'https://www.paypal.me/colinmcc76',
     venmo: 'https://www.venmo.com/Colin-McCulloch-1',
   },
+  subdomains: [
+    {
+      label: 'AI',
+      host: 'ai.mcwhorezone.com',
+      href: 'https://ai.mcwhorezone.com',
+    },
+    {
+      label: 'Compose',
+      host: 'compose.mcwhorezone.com',
+      href: 'https://compose.mcwhorezone.com',
+    },
+  ],
   githubUsername: 'ColinMcC76',
   resumePdfUrl: '/resume.pdf',
   minecraftArchiveUrl: 'https://minecraft.example.com',

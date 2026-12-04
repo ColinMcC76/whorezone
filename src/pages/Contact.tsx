@@ -1,5 +1,6 @@
 import Chapter from '../components/Chapter';
 import PageShell from '../components/PageShell';
+import SubdomainLinks from '../components/SubdomainLinks';
 import { siteConfig } from '../config/siteConfig';
 
 export default function Contact() {
@@ -58,6 +59,7 @@ export default function Contact() {
           </a>
         </div>
         <p className="meta contact-pay-note">Send a tip or payment via PayPal or Venmo.</p>
+        <SubdomainLinks />
       </Chapter>
     </PageShell>
   );
